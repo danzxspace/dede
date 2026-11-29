@@ -1,0 +1,8 @@
+CARA MEMAKAI
+1. Ekstrak file zip ini (klik kanan, Extract All).
+2. Buka folder hasil ekstrak, lalu klik dua kali file index.html.
+3. Selesai. Tidak perlu internet.
+
+Catatan:
+- Jangan pindahkan index.html keluar dari foldernya. Folder css, js, fonts, dan assets harus tetap sejajar dengan index.html.
+- Jawaban dan nilai tersimpan otomatis di browser. Pakai browser yang sama supaya progresnya tidak hilang.
