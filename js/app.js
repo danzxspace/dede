@@ -1,4 +1,4 @@
-const SUB={id:{name:"Bahasa Indonesia",char:"cat",...ID},en:{name:"Bahasa Inggris",char:"bear",...EN,note:"Kunci Bahasa Inggris disusun berdasarkan isi teks karena PDF-nya tidak memuat kunci."},pai:{name:"PAI & BP Kelas XII",char:"bunny",...PAI,note:"Soal PAI ini versi lucu-lucuan dari dokumen Prediksi UAS PAI & BP Kelas XII. Kunci dan pembahasan mengikuti dokumen itu."}};
+const SUB={id:{name:"Bahasa Indonesia",char:"cat",...ID},en:{name:"Bahasa Inggris",char:"bear",...EN,note:"Kunci Bahasa Inggris disusun berdasarkan isi teks karena PDF-nya tidak memuat kunci."},asas:{name:"Bahasa Indonesia ASAS",char:"chick",...ASAS,note:"Soal dan pembahasan sesuai dokumen Prediksi ASAS Bahasa Indonesia Kelas XII, nomor 1 sampai 35 (pilihan ganda)."},pai:{name:"PAI & BP Kelas XII",char:"bunny",...PAI,note:"Soal PAI ini versi lucu-lucuan dari dokumen Prediksi UAS PAI & BP Kelas XII. Kunci dan pembahasan mengikuti dokumen itu."}};
 ID.Q.forEach((q,i)=>{q.c=CID[i]});
 EN.Q.forEach((q,i)=>{q.c=CEN[i];q.x=XEN[i]});
 const KEY="dedee-tercintaa-tka-v1",L="ABCDE",ROM=["I","II","III","IV"];
@@ -8,8 +8,8 @@ const heart=c=>`<svg class="${c||"hi"}" viewBox="0 0 24 24" aria-hidden="true"><
 const ico=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const IC={back:ico("M19 12H5m6-6-6 6 6 6"),next:ico("M5 12h14m-6-6 6 6-6 6"),bulb:ico("M9 18h6m-5 3h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"),x:ico("M6 6l12 12M18 6 6 18")};
 const mk=()=>({ans:{},idx:0,done:false,res:null,best:null,clue:{}});
-let S={id:mk(),en:mk(),pai:mk()},sid="id",view="home";
-try{let r=localStorage.getItem(KEY),o=null;if(r)o=JSON.parse(r);else{r=localStorage.getItem("dede-keysha-tka-v2");if(r)o=JSON.parse(r);else{r=localStorage.getItem("dede-tka-bahasa-indonesia-v1");if(r)o={id:JSON.parse(r)}}}if(o){S.id=Object.assign(mk(),o.id);S.en=Object.assign(mk(),o.en);S.pai=Object.assign(mk(),o.pai)}}catch(e){}
+let S={id:mk(),en:mk(),pai:mk(),asas:mk()},sid="id",view="home";
+try{let r=localStorage.getItem(KEY),o=null;if(r)o=JSON.parse(r);else{r=localStorage.getItem("dede-keysha-tka-v2");if(r)o=JSON.parse(r);else{r=localStorage.getItem("dede-tka-bahasa-indonesia-v1");if(r)o={id:JSON.parse(r)}}}if(o){S.id=Object.assign(mk(),o.id);S.en=Object.assign(mk(),o.en);S.pai=Object.assign(mk(),o.pai);S.asas=Object.assign(mk(),o.asas)}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -41,17 +41,28 @@ function qBody(id,i,rev){const q=SUB[id].Q[i],a=S[id].ans[i],cols=q.cols||["Bena
 if(q.t=="bs"){h+=`<div class="tw"><table class="bs"><tr><th></th>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>`+q.o.map((t,j)=>{const c=rev?(a&&a[j]===q.k[j]?"ok":"no"):"",lb=q.r?ROM[j]:j+1;return `<tr class="${c}"><td>${lb}. ${esc(t)}${rev?`<div class="mini">Kunci: ${esc(cols[q.k[j]?0:1])}</div>`:""}</td>`+[1,0].map(v=>`<td class="c"><input type="radio" name="r${j}" data-j="${j}" value="${v}" ${a&&a[j]===v?"checked":""} ${rev?"disabled":""} aria-label="${esc(cols[v?0:1])} untuk baris ${lb}"></td>`).join("")+`</tr>`}).join("")+`</table></div>`}
 else h+=q.o.map((t,j)=>{const on=q.t=="pg"?a===j:Array.isArray(a)&&a.includes(j),ok=q.t=="pg"?q.k===j:q.k.includes(j),c="opt"+(on?" on":"")+(rev?(ok?" ok":on?" no":""):"");return `<label class="${c}"><input type="${q.t=="pg"?"radio":"checkbox"}" name="q" value="${j}" ${on?"checked":""} ${rev?"disabled":""}><b>${L[j]}</b><span>${nl(t)}</span></label>`}).join("");
 return h+`</div>`}
+const GROUPS=[
+{k:"baru",ic:"✨",t:"Soal Terbaru",d:"yang baru abang siapin, masih anget",ids:["asas","pai"],fresh:1},
+{k:"tka",ic:"📚",t:"Latihan TKA",d:"soal-soal yang udah ada dari kemarin",ids:["id","en"]}];
+const POM=["halo dede! aku Pompom, aku temenin belajar yaa","kalau capek, minum air dulu. kata Pompom gitu","nggak ngerti? pencet clue aja, nggak dosa kok","satu soal lagi, abis itu boleh rebahan","Pompom bangga banget sama dede!","nyam nyam, wortel dulu baru belajar","dede pasti bisa. Pompom udah ngetes pake kuping","pencet aku lagi dong, aku suka"];
+let pomI=0;
+const spk=()=>`<svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>`;
 function home(){
-const fh=[[8,70,0,""],[30,12,1.4,"b"],[52,86,2.6,""],[72,30,.8,"b"],[90,64,3.4,""]].map(x=>`<svg class="fh ${x[3]}" style="left:${x[0]}%;top:${x[1]}%;animation-delay:${x[2]}s" viewBox="0 0 24 24" aria-hidden="true"><path d="${P}"/></svg>`).join("");
-const tile=id=>{const s=S[id],d=SUB[id],n=nDone(id),p=n/d.Q.length;
-return `<article class="tile glass t-${id} rv" style="--i:${id=="id"?3:id=="en"?4:5}"><div class="peek">${ch(d.char)}</div><p class="tk">${d.Q.length} soal · ada tombol clue</p><h2>${d.name}</h2>
+const fh=[[6,74,0,""],[34,10,1.4,"b"],[52,88,2.6,""],[74,24,.8,"b"],[92,66,3.4,""],[20,40,4.2,"b"]].map(x=>`<svg class="fh ${x[3]}" style="left:${x[0]}%;top:${x[1]}%;animation-delay:${x[2]}s" viewBox="0 0 24 24" aria-hidden="true"><path d="${P}"/></svg>`).join("");
+const sp=[[10,22,0],[86,46,.9],[70,6,1.7],[4,56,2.4]].map(x=>`<span class="spw" style="left:${x[0]}%;top:${x[1]}%;animation-delay:${x[2]}s">${spk()}</span>`).join("");
+const tile=(id,fresh)=>{const s=S[id],d=SUB[id],n=nDone(id),p=n/d.Q.length;
+return `<article class="tile glass t-${id} rv" style="--i:${id=="asas"?3:id=="pai"?4:id=="id"?5:6}"><div class="peek">${ch(d.char)}</div><p class="tk">${fresh?`<span class="new">BARU</span>`:""}${d.Q.length} soal · ada tombol clue</p><h2>${d.name}</h2>
 <div class="stats"><div><b>${s.res?s.res.nilai:"–"}</b><span>Nilai terakhir</span></div><div><b>${s.best!==null?s.best:"–"}</b><span>Nilai terbaik</span></div><div><b>${n}/${d.Q.length}</b><span>Terjawab</span></div></div>
 <div class="pb" role="progressbar" aria-valuenow="${Math.round(p*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:100%;transform:scaleX(${p});transform-origin:left"></i></div>
 <div class="row"><button class="btn pri" data-a="start" data-s="${id}">${s.done?"Kerjakan lagi dari awal":n?"Lanjutkan (soal "+(s.idx+1)+")":"Mulai belajar"}</button>${s.done?`<button class="btn" data-a="res" data-s="${id}">Lihat nilai dan pembahasan</button>`:""}${!s.done&&n?`<button class="btn" data-a="reset" data-s="${id}">Hapus jawaban</button>`:""}</div>${d.note?`<p class="mini">${d.note}</p>`:""}</article>`};
-return `<main><section class="hero"><div class="hl"><p class="kick rv" style="--i:0">${heart()}buat dedee tercintaa</p><h1 class="msg rv" style="--i:1">semangat yaa dede sayang belajarnya abang tau dede pasti bisa dapat nilai yang terbaikkkk. semangat sayangg<span class="hrt">🤍</span></h1><p class="lead rv" style="--i:2">abang siapin soal-soal ini khusus buat dedee tercintaa, dikerjain pelan-pelan aja yaa sayang. kalau bingung, pencet tombol clue, nanti abang kasih petunjuk.</p><a class="btn pri cta rv" style="--i:2" href="#mapel">Pilih pelajaran</a></div>
-<div class="stage rv" style="--i:2">${ch("cloud","c-cloud")}${ch("star","c-star")}${ch("bear","c-bear")}${ch("bunny","c-main")}${fh}</div></section>
-<section class="mapel" id="mapel">${tile("id")}${tile("en")}${tile("pai")}</section><p class="foot">dari abang, buat dedee tercintaa ${heart()}</p></main>`}
-const MASC=["bunny","bear","cat","cloud","star"];
+const tot=Object.values(SUB).reduce((n,d)=>n+d.Q.length,0),nm=Object.keys(SUB).length;
+const grp=GROUPS.map(g=>`<div class="grp ${g.k}"><div class="gh rv" style="--i:2"><span class="gi" aria-hidden="true">${g.ic}</span><div><h2 class="gt">${g.t}</h2><p>${g.d}</p></div><span class="cnt">${g.ids.length} mapel</span></div><div class="gtiles">${g.ids.map(id=>tile(id,g.fresh)).join("")}</div></div>`).join("");
+const rb=["buat dedee tercintaa","semangat sayang","Pompom ikut belajar","dikit lagi yaa","pelan-pelan aja","abang bangga"].map(x=>`<span>${x}</span><i aria-hidden="true">${spk()}</i>`).join("");
+return `<main><section class="hero"><div class="hl"><p class="kick rv" style="--i:0">${heart()}buat dedee tercintaa</p><h1 class="msg rv" style="--i:1">semangat yaa dede sayang belajarnya abang tau dede pasti bisa dapat nilai yang terbaikkkk. semangat sayangg<span class="hrt">🤍</span></h1><p class="lead rv" style="--i:2">abang siapin soal-soal ini khusus buat dedee tercintaa, dikerjain pelan-pelan aja yaa sayang. kalau bingung, pencet tombol clue, nanti abang kasih petunjuk.</p><div class="ctarow rv" style="--i:2"><a class="btn pri cta" href="#mapel">Pilih pelajaran</a><span class="chip">${nm} mapel</span><span class="chip">${tot} soal</span></div></div>
+<div class="stage rv" style="--i:2"><div class="halo" aria-hidden="true"></div>${sp}${ch("cloud","c-cloud")}${ch("star","c-star")}${ch("chick","c-chick")}${ch("boba","c-boba")}<p class="pomb" id="pomb" aria-live="polite">${POM[0]}</p><button type="button" class="pombtn" data-a="pom" aria-label="Pencet Pompom">${ch("pompom","c-pom")}<span class="pomtag">Pompom ${heart()}</span></button>${fh}</div></section>
+<div class="ribbon" aria-hidden="true"><div class="rtrack">${rb}${rb}</div></div>
+<section class="mapel" id="mapel">${grp}</section><p class="foot">dari abang dan Pompom, buat dedee tercintaa ${heart()}</p></main>`}
+const MASC=["pompom","bunny","chick","bear","boba","cat","cloud","star"];
 const mapHtml=()=>{const s=S[sid];return SUB[sid].Q.map((_,k)=>`<button class="mb ${k==s.idx?"cur":isDone(sid,k)?"dn":""}" data-a="jump" data-i="${k}" aria-label="Soal ${k+1}${isDone(sid,k)?", sudah dijawab":""}">${k+1}</button>`).join("")};
 const pbarHtml=()=>{const n=nDone(sid),t=SUB[sid].Q.length;return `<div class="pb"><i style="width:100%;transform:scaleX(${n/t});transform-origin:left"></i></div><p class="mini">Terjawab ${n} dari ${t}. Jawabanmu tersimpan otomatis.</p>`};
 const bubText=()=>{const s=S[sid];return isDone(sid,s.idx)?CH[s.idx%CH.length]:"ayo dedee tercintaa, pelan-pelan aja yaa"};
@@ -60,12 +71,12 @@ return `<div class="tags"><span class="tag">${jn(q)}</span><span class="tag s">$
 function quiz(){const s=S[sid],Q=SUB[sid].Q,i=s.idx,d=SUB[sid];
 return `<main class="t-${sid}"><header class="qtop"><button class="btn ghost" data-a="home">${IC.back}Beranda</button><div class="qt"><b>${d.name}</b><span>Soal ${i+1} dari ${Q.length}</span></div></header>
 <div class="qgrid"><section class="qmain glass"><div id="qmain">${qMain()}</div><div class="qnav"><button class="btn" data-a="prev" ${i?"":"disabled"}>${IC.back}Sebelumnya</button>${i<Q.length-1?`<button class="btn pri" data-a="next">Berikutnya${IC.next}</button>`:`<button class="btn pri" data-a="fin">Selesai dan lihat nilai</button>`}</div></section>
-<aside class="qside"><div class="mascot">${ch(MASC[i%5],"mc")}<p class="bubble" id="bub" aria-live="polite">${bubText()}</p></div><div class="glass pnl"><div id="pbar">${pbarHtml()}</div><div class="map" id="map">${mapHtml()}</div><button class="btn text" data-a="fin">Selesai sekarang</button></div></aside></div></main>`}
+<aside class="qside"><div class="mascot">${ch(MASC[i%MASC.length],"mc")}<p class="bubble" id="bub" aria-live="polite">${bubText()}</p></div><div class="glass pnl"><div id="pbar">${pbarHtml()}</div><div class="map" id="map">${mapHtml()}</div><button class="btn text" data-a="fin">Selesai sekarang</button></div></aside></div></main>`}
 const msg=n=>n>=80?"wihh dedee tercintaa pinter bangettt, abang bangga banget sayangg":n>=60?"udah bagus banget sayang, dikit lagi pasti sempurna yaa":"gapapa sayang, abang tetep bangga sama dede. kita coba lagi pelan-pelan yaa, dede pasti bisa";
 function result(){const s=S[sid],d=SUB[sid],Q=d.Q,en=sid=="en";
 const top=`<header class="qtop"><button class="btn ghost" data-a="home">${IC.back}Beranda</button><div class="qt"><b>${d.name}</b><span>Hasil latihan</span></div></header>`;
 if(!s.res)return `<main class="t-${sid}">${top}<section class="glass empty">${ch("cloud","mc")}<h2>Belum ada nilai</h2><p>Kerjakan soalnya dulu, nanti nilainya muncul di sini.</p><button class="btn pri" data-a="start" data-s="${sid}">Mulai belajar</button></section></main>`;
-const r=s.res,mc=r.nilai>=80?"bunny":r.nilai>=60?"bear":"cloud";
+const r=s.res,mc=r.nilai>=80?"pompom":r.nilai>=60?"chick":"cloud";
 const sts=[[4,8,0],[70,4,1.3],[82,52,2.4]].map(x=>`<span class="st" style="left:${x[0]}%;top:${x[1]}%;animation-delay:${x[2]}s">${ch("star")}</span>`).join("");
 return `<main class="t-${sid}">${top}<section class="glass score"><div><p class="mini" style="margin:0">Nilai dedee tercintaa</p><div class="n">${r.nilai}</div><p style="margin:6px 0 12px">Benar ${r.benar} dari ${Q.length} soal · Salah ${Q.length-r.benar} · Clue dipakai ${nClue(sid)}x</p><p class="m">${msg(r.nilai)}</p><p class="mini">Soal pilih-semua dan tabel dinilai benar jika semua pilihannya tepat.${en?" "+d.note:""}</p><div class="row"><button class="btn pri" data-a="start" data-s="${sid}">Kerjakan lagi</button></div></div><div class="cel">${sts}${ch(mc)}</div></section>
 <div class="rv2">${Q.map((q,i)=>{const ok=isRight(sid,i);return `<article class="glass rcard"><div class="tags"><span class="tag">${jn(q)}</span><span class="tag s">${d.name}</span></div><h2>Nomor ${i+1}. ${isDone(sid,i)?(ok?"Benar":"Salah"):"Belum dijawab"}</h2>${(h=>h?`<details><summary>Lihat teks soal</summary><div class="pass">${h}</div></details>`:"")(pass(sid,q))}${qBody(sid,i,true)}<div class="pem ${ok?"":"x"}"><p><b>Jawaban: ${key(sid,i)}</b></p><p><b>${en?"Alasan singkat:":"Pembahasan:"}</b></p>${paras(q.x)}</div></article>`}).join("")}</div></main>`}
@@ -87,7 +98,8 @@ else if(a=="prev"&&s.idx>0){s.idx--;save();render(true);window.scrollTo(0,0)}
 else if(a=="next"&&s.idx<SUB[sid].Q.length-1){s.idx++;save();render(true);window.scrollTo(0,0)}
 else if(a=="clue"){s.clue[s.idx]=s.clue[s.idx]===1?2:1;save();refresh()}
 else if(a=="zoom")openZoom(t.dataset.src,t.dataset.alt)
-else if(a=="fin")finish()});
+else if(a=="fin")finish();
+else if(a=="pom"){pomI=(pomI+1)%POM.length;const b=$("#pomb");if(b){b.textContent=POM[pomI];b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}const sv=t.querySelector("svg");if(sv){sv.classList.remove("hop");void sv.getBoundingClientRect();sv.classList.add("hop")}}});
 document.addEventListener("change",e=>{if(view!="quiz"||e.target.tagName!="INPUT")return;const s=S[sid],i=s.idx,q=SUB[sid].Q[i],v=e.target;
 if(q.t=="pg")s.ans[i]=+v.value;
 else if(q.t=="pk"){const st=new Set(s.ans[i]||[]);v.checked?st.add(+v.value):st.delete(+v.value);s.ans[i]=[...st].sort()}
