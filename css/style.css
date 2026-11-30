@@ -15,6 +15,7 @@ h1,h2,h3{font-family:"Outfit",sans-serif;letter-spacing:-.02em;margin:0}
 .t-en{--ac:var(--sky);--ac2:var(--sky2);--soft:#e1f0ff}
 .t-pai{--ac:#1f9d78;--ac2:#13765a;--soft:#dcf5ec}
 .t-asas{--ac:#8a5cf0;--ac2:#6a3fd0;--soft:#ede4ff}
+.t-ppkn{--ac:#f08a24;--ac2:#c4650a;--soft:#fff0dc}
 button{font:inherit;cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:600;font-size:15px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #dfe4f7;transition:transform .2s var(--spring),box-shadow .2s,filter .2s}
 .btn:hover{box-shadow:inset 0 0 0 1.5px var(--ac)}
@@ -209,11 +210,14 @@ table.bs,table.tb{width:100%;border-collapse:collapse}
 .gh p{margin:2px 0 0;color:var(--mut);font-size:15px}
 .cnt{margin-left:auto;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1.5px #dfe4f7;font-weight:600;font-size:13.5px;color:var(--mut);white-space:nowrap}
 .gtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.gtiles.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gtiles.n3 .tile h2{font-size:clamp(24px,2.5vw,32px)}
+@media(max-width:1100px){.gtiles.n3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .grp.baru .tile{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 2.5px var(--ac),0 30px 50px -32px var(--ac)}
 .new{display:inline-block;margin-right:8px;padding:1px 10px 2px;border-radius:999px;background:linear-gradient(135deg,#ffb23f,#ff6f91);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;animation:wig 2.4s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes wig{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-8deg)}80%{transform:rotate(7deg)}90%{transform:rotate(-4deg)}}
 .tile:hover .peek svg{transform:rotate(-6deg) scale(1.06)}.tile .peek svg{transition:transform .3s var(--spring)}
 .mc{max-width:170px}
-@media(max-width:900px){.gtiles{grid-template-columns:1fr}.gh{margin-bottom:14px}}
+@media(max-width:900px){.gtiles,.gtiles.n3{grid-template-columns:1fr}.gh{margin-bottom:14px}}
 @media(max-width:520px){.stage{max-width:320px}.pomb{font-size:13.5px}.gh{flex-wrap:wrap}.cnt{display:none}.ribbon{margin:6px -12px 0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.shim{background:#eef5ff}}
